@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배드민턴 활동 자기평가 설문</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #fcfcfc;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .radio-label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .radio-label input {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 25px;
+        }
+        button:hover {
+            background-color: #2c5282;
+        }
+        
+        /* 제출 완료 화면 스타일 */
+        .success-card {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .success-icon {
+            font-size: 50px;
+            color: #38a169;
+            margin-bottom: 15px;
+        }
+        .success-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2f855a;
+            margin-bottom: 10px;
+        }
+        .success-text {
+            color: #4a5568;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .retry-btn {
+            background-color: #718096;
+            display: inline-block;
+            width: auto;
+            padding: 8px 20px;
+            font-size: 14px;
+        }
+        .retry-btn:hover {
+            background-color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 설문 조사 폼 영역 -->
+    <div id="surveyContainer">
+        <h1>🏸 배드민턴 활동 자기평가 설문</h1>
+        <p class="subtitle">2022 개정 교육과정 중학교 1학년 학교스포츠클럽</p>
+
+        <form id="surveyForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label for="studentNum">학번</label>
+                    <input type="text" id="studentNum" placeholder="예: 10101" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">이름</label>
+                    <input type="text" id="studentName" placeholder="홍길동" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>1. 수업 중 배운 기술 중 가장 자신 있거나 실력이 향상된 것은? (택 1)</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="bestSkill" value="풋워크 스텝" checked> 풋워크 스텝 (신속한 코트 이동)</label>
+                    <label class="radio-label"><input type="radio" name="bestSkill" value="하이클리어"> 하이클리어 (셔틀콕을 높고 깊게 보내기)</label>
+                    <label class="radio-label"><input type="radio" name="bestSkill" value="드라이브"> 드라이브 (네트 상단을 스치듯 빠르고 낮게 보내기)</label>
+                    <label class="radio-label"><input type="radio" name="bestSkill" value="백핸드 스트로크"> 백핸드 스트로크 (반대쪽 전환 및 수비)</label>
+                    <label class="radio-label"><input type="radio" name="bestSkill" value="푸시"> 푸시 (네트 앞에서 강하게 밀어치기)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>2. 경기(단식/복식) 및 리그전 참여 시 나의 모습은? (택 1)</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="gameStyle" value="leader" checked> 복식 경기에서 파트너와 적극적으로 소통하며 팀을 이끔</label>
+                    <label class="radio-label"><input type="radio" name="gameStyle" value="cooperative"> 승패와 상관없이 동료를 격려하며 매너 있게 매치에 임함</label>
+                    <label class="radio-label"><input type="radio" name="gameStyle" value="tactical"> 단식/복식 경기에서 상대 빈 공간을 노리는 전술적인 플레이를 펼침</label>
+                    <label class="radio-label"><input type="radio" name="gameStyle" value="passionate"> 매 경기 지치지 않는 열정으로 셔틀콕을 끝까지 따라가 받아냄</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3. 이번 학기 스포츠클럽 활동을 통해 가장 크게 배운 가치는?</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="valueAttitude" value="협동심" checked> 동료와의 호흡과 배려를 통한 협동심</label>
+                    <label class="radio-label"><input type="radio" name="valueAttitude" value="끈기"> 실수가 나와도 주저하지 않고 다시 도전하는 끈기</label>
+                    <label class="radio-label"><input type="radio" name="valueAttitude" value="스포츠맨십"> 경기 규칙을 준수하고 심판 판정을 존중하는 정정당당한 태도</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="selfReview">4. 한 학기 동안 활동하며 스스로 성장했다고 느낀 점 (자유롭게)</label>
+                <textarea id="selfReview" placeholder="예: 처음에 백핸드가 잘 안 되었는데 연습을 통해 멀리 보낼 수 있게 되었습니다."></textarea>
+            </div>
+
+            <button type="button" onclick="submitSurvey()">설문 제출하기</button>
+        </form>
+    </div>
+
+    <!-- 제출 완료 후 보여지는 영역 -->
+    <div id="successContainer" class="success-card">
+        <div class="success-icon">✓</div>
+        <div class="success-title">설문 내용이 제출되었습니다.</div>
+        <p class="success-text">한 학기 동안 배드민턴 수업에 열심히 참여해 주어 고맙습니다!</p>
+        <button type="button" class="retry-btn" onclick="resetPage()">다른 학생 작성하기</button>
+    </div>
+</div>
+
+<script>
+    function submitSurvey() {
+        const num = document.getElementById('studentNum').value.trim();
+        const name = document.getElementById('studentName').value.trim();
+        
+        if(!num || !name) {
+            alert('학번과 이름을 정확히 입력해주세요.');
+            return;
+        }
+
+        const bestSkill = document.querySelector('input[name="bestSkill"]:checked').value;
+        const gameStyle = document.querySelector('input[name="gameStyle"]:checked').value;
+        const valueAttitude = document.querySelector('input[name="valueAttitude"]:checked').value;
+        const selfReview = document.getElementById('selfReview').value.trim();
+
+        const surveyData = { num, name, bestSkill, gameStyle, valueAttitude, selfReview, timestamp: Date.now() };
+
+        let totalData = JSON.parse(localStorage.getItem('badmintonSurveyData')) || [];
+        
+        const existingIndex = totalData.findIndex(item => item.num === num);
+        if(existingIndex > -1) {
+            totalData[existingIndex] = surveyData;
+        } else {
+            totalData.push(surveyData);
+        }
+
+        localStorage.setItem('badmintonSurveyData', JSON.stringify(totalData));
+
+        // 🌟 [핵심 변경사항] 질문 화면 숨기고 완료 화면 표시
+        document.getElementById('surveyContainer').style.display = 'none';
+        document.getElementById('successContainer').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+
+    // 다음 학생이나 재작성을 위한 초기화 함수
+    function resetPage() {
+        document.getElementById('surveyForm').reset();
+        document.getElementById('successContainer').style.display = 'none';
+        document.getElementById('surveyContainer').style.display = 'block';
+    }
+</script>
+</body>
+</html>

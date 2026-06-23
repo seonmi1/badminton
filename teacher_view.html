@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교사용 - 배드민턴반 특기사항 관리 페이지</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #edf2f7;
+            padding: 30px;
+            margin: 0;
+            color: #2d3748;
+        }
+        .dashboard {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #2b6cb0;
+            border-bottom: 2px solid #2b6cb0;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-header {
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+        }
+        .refresh-btn { background-color: #4a5568; color: white; margin-right: 5px; }
+        .clear-btn { background-color: #e53e3e; color: white; }
+        .student-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .student-info {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 10px;
+            background: #ebf8ff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .survey-summary {
+            font-size: 13px;
+            color: #4a5568;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px dashed #cbd5e0;
+            margin-bottom: 12px;
+        }
+        .result-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c5282;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .text-box {
+            background-color: #f0fff4;
+            border: 1px solid #c6f6d5;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #22543d;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            background-color: #38a169;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .copy-btn:hover { background-color: #2f855a; }
+        .no-data {
+            text-align: center;
+            padding: 40px 10px;
+            color: #a0aec0;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h2>
+        <span>📋 배드민턴반 학생별 특기사항 생성 결과 관리</span>
+        <div>
+            <button class="btn-header refresh-btn" onclick="loadData()">🔄 새로고침</button>
+            <button class="btn-header clear-btn" onclick="clearData()">🗑️ 전체 초기화</button>
+        </div>
+    </h2>
+    
+    <div id="containerList">
+        <!-- 데이터가 자바스크립트로 이곳에 채워집니다 -->
+    </div>
+</div>
+
+<script>
+    function loadData() {
+        const container = document.getElementById('containerList');
+        container.innerHTML = '';
+
+        // 로컬스토리지에서 학생 설문지 데이터 추출
+        const rawData = localStorage.getItem('badmintonSurveyData');
+        if(!rawData || JSON.parse(rawData).length === 0) {
+            container.innerHTML = `
+                <div class="no-data">
+                    <p>아직 제출된 설문 데이터가 없습니다.</p>
+                    <p style="font-size:13px; color:#cbd5e0;">학생용 설문지 페이지('student_survey.html')에서 설문을 제출한 후 새로고침 해주세요.</p>
+                </div>`;
+            return;
+        }
+
+        const dataList = JSON.parse(rawData);
+        
+        // 학번 순으로 정렬 (텍스트/숫자 정렬 대응)
+        dataList.sort((a, b) => String(a.num).localeCompare(String(b.num), undefined, {numeric: true, sensitivity: 'base'}));
+
+        dataList.forEach((student, index) => {
+            // 성취기준 및 문체 양식에 맞는 특기사항 문구 조합
+            let paragraph = `학교스포츠클럽 배드민턴반에 참여하여 성실하고 열정적인 자세로 경기 기능을 익힘. `;
+            
+            // 1. 기술적 성취 반영
+            if(student.bestSkill === "풋워크 스텝") {
+                paragraph += `배드민턴의 기초가 되는 스텝과 풋워크를 집중 연습하여 코트 내 신속한 이동 능력을 길렀으며, 이를 바탕으로 안정적인 리시브 자세를 구축함. `;
+            } else if(student.bestSkill === "하이클리어") {
+                paragraph += `하이클리어 스윙 메커니즘을 정확히 이해하고 셔틀콕을 코트 후방 깊숙이 보낼 수 있는 타구력을 갖추어 경기 흐름을 주도함. `;
+            } else if(student.bestSkill === "드라이브") {
+                paragraph += `네트 상단을 스치듯 빠르고 낮게 전달하는 드라이브 스윙에 강점이 있으며, 복식 경기 시 빠른 공수 전환 속도를 보여줌. `;
+            } else if(student.bestSkill === "백핸드 스트로크") {
+                paragraph += `취약할 수 있는 백핸드 방향의 스트로크와 언더핸드클리어 수비 자세를 꾸준한 연습으로 극복하며 안정적인 수비력을 확보함. `;
+            } else if(student.bestSkill === "푸시") {
+                paragraph += `네트 앞에서의 날카로운 푸시 샷과 찬스 공을 놓치지 않는 집중력이 뛰어나며, 전위에서의 공격적인 득점력을 발휘함. `;
+            }
+
+            // 2. 경기 스타일 및 참여 태도 반영
+            if(student.gameStyle === "leader") {
+                paragraph += `단식 경기뿐만 아니라 복식 경기 및 조별 리그전에서 파트너와 끊임없이 콜플레이를 주고받으며 전술적 호흡을 맞추는 리더십을 발휘함. `;
+            } else if(student.gameStyle === "cooperative") {
+                paragraph += `진행된 단·복식 리그전에서 승패에 연연하기보다 동료를 격려하고 실수를 포용하는 따뜻한 태도로 팀의 친화적 분위기를 이끔. `;
+            } else if(student.gameStyle === "tactical") {
+                paragraph += `단식과 복식 경기 중 상대의 빈 공간을 포착하여 셔틀콕을 정교하게 떨어뜨리는 전술적인 경기 운영 감각을 보여줌. `;
+            } else if(student.gameStyle === "passionate") {
+                paragraph += `강한 집념과 체력을 바탕으로 셔틀콕이 바닥에 떨어질 때까지 끝까지 추적하여 받아내는 등 매 경기마다 높은 몰입도를 보임. `;
+            }
+
+            // 3. 인성 및 가치관 반영
+            paragraph += `다양한 매치를 거치며 스포츠 활동에서 중요한 ${student.valueAttitude}의 가치를 몸소 배우고 실천함. `;
+
+            // 4. 학생 자기성찰(서술형) 반영
+            if(student.selfReview) {
+                paragraph += `스스로 "${student.selfReview}"라고 평가하는 등 자신의 기능적 변화를 성찰하며 자기주도적으로 운동에 참여하는 태도가 돋보임.`;
+            } else {
+                paragraph += `매 차시 활동에 주도적으로 참여하며 신체적 능력과 바른 스포츠 정신을 함께 조화롭게 성장시킴.`;
+            }
+
+            // 개별 학생 카드 동적 생성 및 화면 배치
+            const card = document.createElement('div');
+            card.className = 'student-card';
+            card.innerHTML = `
+                <div class="student-info">${student.num} ${student.name}</div>
+                <div class="survey-summary">
+                    <strong>선택 데이터:</strong> 자신있는 기술 [${student.bestSkill}] | 경기 성향 [내용 생략] | 배운 가치 [${student.valueAttitude}]<br>
+                    <strong>학생 실제 답변:</strong> ${student.selfReview || '(입력 안 함)'}
+                </div>
+                <div class="result-title">💡 나이스(NEIS) 입력용 특기사항 평어</div>
+                <div class="text-box" id="text_${index}">${paragraph}</div>
+                <button class="copy-btn" onclick="copyIndividual('text_${index}')">📋 이 문구 복사하기</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // 개별 복사 기능
+    function copyIndividual(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('해당 학생의 특기사항이 복사되었습니다. 나이스에 붙여넣기 하세요!');
+        });
+    }
+
+    // 데이터 초기화 기능
+    function clearData() {
+        if(confirm('정말로 모든 학생의 설문 데이터를 삭제하시겠습니까?\n새로운 학기나 다른 반 설문을 받으실 때만 초기화해 주세요.')) {
+            localStorage.removeItem('badmintonSurveyData');
+            loadData();
+        }
+    }
+
+    // 페이지 로드 시 바로 데이터 읽어오기
+    window.onload = loadData;
+</script>
+</body>
+</html>
